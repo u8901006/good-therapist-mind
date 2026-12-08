@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Good Therapist Mind &middot; 心理治療文獻日報 &middot; 2026年12月8日</title>
+<meta name="description" content="2026年12月8日 心理治療文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .footer-links { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.3s both; }
+  .footer-link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .footer-link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .footer-link-icon { font-size: 28px; flex-shrink: 0; }
+  .footer-link-text { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .footer-link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🤝</div>
+    <div class="header-text">
+      <h1>Good Therapist Mind &middot; 心理治療文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月8日（週二）</span>
+        <span class="badge badge-count">📊 11 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦醫病溝通與共同決策實證研究，涵蓋罕見疾病照護、基因諮商視覺輔助工具、遠距醫療避孕服務、心臟復健知識跨國比較等臨床議題，另含社會進食神經生物學與精神刺激劑藥物動力學兩篇神經科學綜述，為臨床工作者提供跨領域實證參考。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">🧩</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>罕見疾病中的健康素養：與醫療組織感知與護理可見度的關聯</h3>
+      <p class="journal-source">Patient education and counseling &middot; Health literacy in rare diseases: Associations with perceived healthcare organization, and nursing visibility.</p>
+      <p>罕見疾病患者健康素養較低，且較高健康素養反而與不知專科中心、缺乏專科護理師相關，提示健康素養可能是對破碎照護體系的適應性反應，而非單純個人能力。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">罕見疾病成人患者與照顧者 (N=81，義大利)</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">橫斷面混合研究，測量健康素養 (HLS19-Q12) 及照護路徑變項</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同健康素養程度組間比較</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">健康素養分數、專科中心知曉度、專科護理師可見度、質性主題分析</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">衡鑑與評估</span><span class="tag">文化能力</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42933239/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">🧬</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>基因諮商會談中視覺輔助工具的使用與對溝通動態的影響</h3>
+      <p class="journal-source">Patient education and counseling &middot; Use and impact of visual aids on communication dynamics during genetic counseling sessions.</p>
+      <p>高頻率使用視覺輔助工具會增加生物醫學術語比例，卻不減少心理社會對話，提示工具使用需平衡資訊傳遞與以患者為中心溝通。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">137 場基因諮商師與模擬個案錄影會談 (產前/癌症諮商)</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">觀察預印視覺輔助、手繪、手勢使用頻率與類型</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">高 vs. 低視覺輔助使用組別；產前 vs. 癌症諮商專科</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">RIAS 溝通編碼比率、口語素養需求評估、雙方滿意度</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">衡鑑與評估</span><span class="tag">證據實務</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43148460/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">🍽️</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>社會進食的神經生物學：為什麼同桌誰很重要</h3>
+      <p class="journal-source">Neuroscience and biobehavioral reviews &middot; The neurobiology of social eating: why it matters who is at the table.</p>
+      <p>獨自進食非單純缺乏陪伴，而是失去啟動攝食-親密雙系統的經常性情境；夥伴熟悉度與關係品質比單純共餐更關鍵，氧托素為核心調節機制。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">人類流行病學/神經影像/生理研究、動物迴路級研究、早期介入試驗</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">整合性敘述性綜述：獨食 vs. 共餐、同桌者熟悉度</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同社會進食情境下的神經/生理/微生物組/激素訊號差異</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">攝食量、獎勵、飽足、壓力、親密系統的神經生物學調節機制</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">神經科學</span><span class="tag">情緒調節</span><span class="tag">依附</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43148703/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">💜</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>先進婦癌患者對臨床師關注其價值、願望與需求的感知：質性研究</h3>
+      <p class="journal-source">Patient education and counseling &middot; How patients with advanced gynecological cancer perceive clinicians' attention to their values, wishes, and needs: a qualitative study.</p>
+      <p>患者表達價值/願望/需求 (VWN) 的三大關鍵需求：被視為完整的人、依偏好參與決策、獲得導航複雜醫療體系的協助；臨床師常忽略非生理層面議題。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">21 位先進婦癌患者 (39-86 歲，荷蘭門診)</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">半結構式深度訪談 + 反思主題分析</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">患者期望 vs. 實際經驗；不同診斷/病程長短</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">三大核心主題、溝通時機與結構對 VWN 表達的影響</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">創傷治療</span><span class="tag">文化能力</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42966078/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">🤝</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>共同決策中患者偏好的分類、測量、結果與機制：心代謝照護範圍綜述</h3>
+      <p class="journal-source">Patient education and counseling &middot; Patient preferences in shared decision-making for cardiometabolic care: A scoping review of classification, measurement, outcomes, and mechanisms.</p>
+      <p>患者偏好非單一建構，涵蓋決策角色、目標、療法選擇、執行四類型，跨患者/臨床師/互動三層次機制影響健康/決策/依從/經濟結果，需常規評估各偏好域。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">51 篇心代謝照護共同決策研究</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">範圍綜述：偏好分類理論架構、測量工具、結果關聯、機制模型</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同偏好類型、測量方法、理論框架間比較</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">四大偏好類型分類、多層次機制模型、臨床實務建議</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">衡鑑與評估</span><span class="tag">證據實務</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43014241/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#6</span>
+        <span class="emoji-icon">❤️</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>跨國心臟復健參與者的疾病管理知識自我報告及其相關因素</h3>
+      <p class="journal-source">Patient education and counseling &middot; Self-reported disease management knowledge by cardiac rehabilitation use multinationally and its correlates.</p>
+      <p>跨 11 國 4309 名心臟復健參與者知識整體較高，但因地區、所得、完成度、混合模式而異；特定領域知識 (營養、服藥、壓力) 與對應健康指標顯著相關。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">17 計畫、11 國 4309 位第二階段門診心臟復健病人 (ICRR 登錄)</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">心臟復健參與 (階段數、模式、完成度)</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">地區、國家所得分級、病人社會人口/臨床特徵、完成 vs. 未完成</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">9 領域知識分數、心臟健康行為、工作狀態、功能能力、風險因子</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">證據實務</span><span class="tag">衡鑑與評估</span><span class="tag">動機式訪談</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42950641/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#7</span>
+        <span class="emoji-icon">⏱️</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>共同決策中的時間使用：癌症治療決策諮商的探索性研究</h3>
+      <p class="journal-source">Patient education and counseling &middot; Use of time in shared decision-making: An explorative study.</p>
+      <p>眼黑色素瘤諮商中，患者多用時間詢問診斷/治療資訊，醫師鮮主動探詢非醫療個人情境；節奏緩慢但互動空間有限，建議醫師主動討論療法如何契合患者生活。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">84 場眼黑色素瘤患者與眼腫瘤醫師諮商錄音</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">量化編碼時間使用/談論方式、UCAT 互動空間評估</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同諮商階段、患者提問 vs. 醫師探詢非醫療資訊</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">時間分配比例、互動空間分數、患者參與決策行為頻率</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">衡鑑與評估</span><span class="tag">證據實務</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42994044/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#8</span>
+        <span class="emoji-icon">🧪</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>精神刺激劑使用障礙：重新思考藥物動力學的貢獻</h3>
+      <p class="journal-source">Neuroscience and biobehavioral reviews &middot; Psychostimulant use disorders: Rethinking the contribution of drug pharmacokinetics.</p>
+      <p>藥物動力學 (PK) 個體差異 (吸收/代謝/腦部暴露) 可能塑造可卡因使用模式與強迫性用藥易感性，呼應菸鹼代謝研究，倡導將 PK 機制納入成癮研究與治療。</p>
+      <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">精神刺激劑 (特別是可卡因) 使用障礙研究文獻、菸鹼代謝藥物基因體學證據</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">理論綜述：PK 變異性、PK/PD 交互作用、強迫區模型</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同 PK 特徵個體的用藥行為、依賴易感性、治療反應</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PK 為成癮易感性被低估貢獻者的理論框架、研究優先順序建議</span></div>
+    </div>
+      <div class="card-footer">
+        <span class="tag">物質使用</span><span class="tag">神經科學</span><span class="tag">證據實務</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43144785/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🫁</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>瑞典初級照護成人氣喘患者的氣喘管理教育：橫斷面研究</h3>
+      <p class="journal-source">Patient education and counseling</p>
+      <p>僅 54.8% 成人氣喘患者接受管理教育，接受教育者氣喘控制較好，但控制不佳者反而較少接受教育，凸顯照護缺口需改善。</p>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">證據實務</span><span class="tag">衡鑑與評估</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43050975/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🏥</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>急診部多媒體患者教育工具對成人與兒童的應用：範圍綜述</h3>
+      <p class="journal-source">Patient education and counseling</p>
+      <p>96 研究以影片為主 (91%)，針對出院/主訴教育，知識習得 (94%)、滿意度 (85%) 改善佳，但臨床結果僅 56% 獲益，缺乏實施/公平性探討。</p>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">證據實務</span><span class="tag">兒少心理</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42976672/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🩺</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>面對面與遠距醫療藥物流產後避孕需求與啟動之比較</h3>
+      <p class="journal-source">Patient education and counseling</p>
+      <p>遠距醫療群較無避孕偏好 (36.5% vs 27.3%)、追蹤時啟動避孕率較低 (30% vs 52%)、長效/注射避孕法使用較少，顯示遠距照護存在避孕取得障礙。</p>
+      <div class="card-footer">
+        <span class="tag">醫病溝通</span><span class="tag">文化能力</span><span class="tag">證據實務</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42956575/" target="_blank">PubMed →</a>
+      </div>
+    </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+      <div class="topic-row">
+        <span class="topic-name">醫病溝通</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">7</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">衡鑑與評估</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:71%"></div></div>
+        <span class="topic-count">5</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">證據實務</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:71%"></div></div>
+        <span class="topic-count">5</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">文化能力</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:43%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">神經科學</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:29%"></div></div>
+        <span class="topic-count">2</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">物質使用</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:14%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">創傷治療</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:14%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">情緒調節</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:14%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">依附</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:14%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">動機式訪談</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:14%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">兒少心理</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:14%"></div></div>
+        <span class="topic-count">1</span>
+      </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">醫病溝通</span><span class="keyword">共同決策</span><span class="keyword">健康素養</span><span class="keyword">基因諮商</span><span class="keyword">紓緩照護</span><span class="keyword">心臟復健</span><span class="keyword">社會進食</span><span class="keyword">神經生物學</span><span class="keyword">物質使用</span><span class="keyword">遠距醫療</span></div></div>
+
+  <div class="footer-links">
+    <a href="https://www.leepsyclinic.com/" class="footer-link-card" target="_blank">
+      <span class="footer-link-icon">🏥</span>
+      <span class="footer-link-text">李政洋身心診所首頁</span>
+      <span class="footer-link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="footer-link-card" target="_blank">
+      <span class="footer-link-icon">📧</span>
+      <span class="footer-link-text">訂閱電子報</span>
+      <span class="footer-link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="footer-link-card" target="_blank">
+      <span class="footer-link-icon">☕</span>
+      <span class="footer-link-text">Buy Me a Coffee</span>
+      <span class="footer-link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/good-therapist-mind">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
